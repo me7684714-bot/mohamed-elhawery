@@ -3,8 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mohamed El Hawery | Portfolio</title>
-<meta name="description" content="Portfolio of Mohamed El Hawery, Information Systems student and developer.">
+<title>Mohamed El Hawery | Information Systems Student and Developer</title>
+<meta name="description" content="Mohamed El Hawery (محمد الهواري) is an Information Systems student and developer. See his supermarket management system, exam bank website and student portal.">
+<meta name="keywords" content="Mohamed El Hawery, Mohamed Elhwary, محمد الهواري, portfolio, Information Systems, developer, SQL Server">
+<meta name="author" content="Mohamed El Hawery">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#060b1a">
+<!-- EDIT: replace YOUR-SITE.netlify.app with your real site address everywhere in this file -->
+<link rel="canonical" href="https://YOUR-SITE.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mohamed El Hawery | Portfolio">
+<meta property="og:description" content="Information Systems student and developer. Supermarket system, exam bank website and student portal.">
+<meta property="og:url" content="https://YOUR-SITE.netlify.app/">
+<meta property="og:image" content="https://YOUR-SITE.netlify.app/me.PNG">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Mohamed El Hawery",
+  "alternateName": ["Mohamed Elhwary", "محمد الهواري"],
+  "jobTitle": "Information Systems student and developer",
+  "url": "https://YOUR-SITE.netlify.app/",
+  "image": "https://YOUR-SITE.netlify.app/me.PNG",
+  "sameAs": ["https://www.linkedin.com/in/mohamed-elhwary-35b2a23a8"]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
@@ -20,7 +44,8 @@
     --display: 'Sora', system-ui, sans-serif;
     --body: 'DM Sans', system-ui, sans-serif;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  img { max-width: 100%; }
   html { scroll-behavior: smooth; }
   body {
     background: radial-gradient(1200px 700px at 70% -10%, #14224f 0%, var(--bg) 60%);
@@ -184,12 +209,25 @@
     .portrait-wrap { order: -1; }
     .hero { padding-top: 110px; }
     .badge.a { left: -8px; } .badge.b { right: -8px; }
+    section { padding: 80px 6vw; }
+    /* blur effects are heavy on phones, so use solid backgrounds instead */
+    header, .glass, .badge { backdrop-filter: none; -webkit-backdrop-filter: none; }
+    header { background: rgba(6,11,26,.94); }
+    .glass { background: rgba(16,24,52,.82); }
+    .portrait::before { filter: blur(14px); animation: none; }
+    #lightbox { backdrop-filter: none; }
   }
   @media (max-width: 520px) { nav a:nth-child(2) { display: none; } }
+  /* touch screens have no mouse, so the portrait floats gently instead */
+  @media (hover: none) {
+    .portrait { animation: float 6s ease-in-out infinite; }
+    @keyframes float { 50% { transform: translateY(-12px) rotateY(6deg); } }
+  }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .hero-text > * { animation: none; opacity: 1; transform: none; }
     .portrait::before { animation: none; }
+    .portrait { animation: none; }
   }
 </style>
 </head>
@@ -221,7 +259,7 @@
 
     <div class="portrait-wrap">
       <div class="portrait tilt" data-tilt="14">
-        <img src="me.PNG" alt="Portrait of Mohamed El Hawery">
+        <img src="me.PNG" alt="Portrait of Mohamed El Hawery" fetchpriority="high" decoding="async">
         <div class="badge a">Information Systems</div>
         <div class="badge b">Databases</div>
       </div>
@@ -235,7 +273,7 @@
       <div class="glass">
         <h3>Background</h3>
         <!-- EDIT: write your own story here -->
-        <p>I'm a student at the Faculty of Information Systems. I enjoy designing databases and building desktop and web applications that make daily work simpler for the people using them.</p>
+        <p>I'm Mohamed El Hawery, a student at the Faculty of Information Systems. I enjoy designing databases and building desktop and web applications that make daily work simpler for the people using them.</p>
       </div>
       <div class="glass">
         <h3>Tools I use</h3>
@@ -258,8 +296,8 @@
     <p class="lead">Click any project to see the screen in full size.</p>
     <div class="grid">
       <!-- EDIT: change the titles, descriptions and tags to match each project -->
-      <button class="card tilt" data-tilt="9" data-full="project2.PNG" data-title="Supermarket Management System">
-        <div class="shot"><img src="project2.PNG" alt="Screenshot of the supermarket management system" loading="lazy"></div>
+      <button class="card tilt" data-tilt="9" data-full="project4.PNG" data-title="Supermarket Management System">
+        <div class="shot"><img src="project4.PNG" alt="Screenshot of the supermarket management system" loading="lazy"></div>
         <div class="info">
           <h3>Supermarket Management System</h3>
           <p>Full desktop system for running a store: sales with PDF or paper receipts, returns, daily accounts, shift closing, suppliers, VIP customers and discounts. Products and prices can be edited easily inside the app.</p>
@@ -278,8 +316,8 @@
         <div class="glare"></div>
       </button>
 
-      <button class="card tilt" data-tilt="9" data-full="project4.PNG" data-title="Student Portal">
-        <div class="shot"><img src="project4.PNG" alt="Screenshot of the student portal" loading="lazy"></div>
+      <button class="card tilt" data-tilt="9" data-full="project2.PNG" data-title="Student Portal">
+        <div class="shot"><img src="project2.PNG" alt="Screenshot of the student portal" loading="lazy"></div>
         <div class="info">
           <h3>Student Portal</h3>
           <p>The student's side of the exam platform: a clean, professional interface where students sign in, browse their year and subject, take exams and see their grade right after each one.</p>
@@ -320,16 +358,21 @@
   <figure><img id="boxImg" alt=""><figcaption id="boxCap"></figcaption></figure>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- 3D background ---------- */
   var canvas = document.getElementById('scene');
+  // phones and touch screens get a lighter scene
+  var isMobile = window.matchMedia('(max-width: 860px), (hover: none)').matches;
+  // tilt follows the mouse, so it only depends on having a mouse, not on window width
+  var canHover = window.matchMedia('(hover: hover)').matches;
+
+  function init3D() {
   try {
-    var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: !isMobile, powerPreference: 'low-power' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.25 : 2));
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
     camera.position.z = 8;
@@ -339,7 +382,7 @@
 
     // large wireframe knot
     var knot = new THREE.Mesh(
-      new THREE.TorusKnotGeometry(2.1, 0.55, 180, 24),
+      new THREE.TorusKnotGeometry(2.1, 0.55, isMobile ? 80 : 180, isMobile ? 10 : 24),
       new THREE.MeshBasicMaterial({ color: 0x4de1ff, wireframe: true, transparent: true, opacity: 0.22 })
     );
     knot.position.set(3.2, 0.2, -2);
@@ -348,20 +391,20 @@
     // floating shapes
     var shapes = [];
     var geos = [new THREE.IcosahedronGeometry(0.7, 0), new THREE.OctahedronGeometry(0.6, 0), new THREE.TetrahedronGeometry(0.7, 0)];
-    for (var i = 0; i < 14; i++) {
+    for (var i = 0; i < (isMobile ? 6 : 14); i++) {
       var m = new THREE.Mesh(
         geos[i % 3],
         new THREE.MeshBasicMaterial({ color: i % 2 ? 0x8b7bff : 0x4de1ff, wireframe: true, transparent: true, opacity: 0.35 })
       );
       m.position.set((Math.random() - 0.5) * 22, (Math.random() - 0.5) * 30, (Math.random() - 0.5) * 10 - 3);
-      m.userData.speed = 0.002 + Math.random() * 0.006;
+      m.userData.speed = 0.001 + Math.random() * 0.003;
       m.scale.setScalar(0.5 + Math.random());
       shapes.push(m);
       group.add(m);
     }
 
     // star field
-    var count = 1400, pos = new Float32Array(count * 3);
+    var count = isMobile ? 450 : 1400, pos = new Float32Array(count * 3);
     for (var j = 0; j < count * 3; j++) pos[j] = (Math.random() - 0.5) * 50;
     var starGeo = new THREE.BufferGeometry();
     starGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
@@ -375,8 +418,12 @@
     });
     window.addEventListener('scroll', function () { scrollY = window.scrollY; }, { passive: true });
 
+    var lastW = 0;
     function resize() {
       var w = window.innerWidth, h = window.innerHeight;
+      // on phones the address bar changes the height while scrolling; ignore that
+      if (isMobile && lastW && w === lastW) return;
+      lastW = w;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
@@ -385,31 +432,42 @@
     window.addEventListener('resize', resize);
     resize();
 
-    (function loop() {
+    function loop() {
       requestAnimationFrame(loop);
       var k = reduce ? 0.2 : 1;
-      knot.rotation.x += 0.0025 * k;
-      knot.rotation.y += 0.004 * k;
+      knot.rotation.x += 0.0012 * k;
+      knot.rotation.y += 0.002 * k;
       shapes.forEach(function (s) { s.rotation.x += s.userData.speed * k; s.rotation.y += s.userData.speed * 1.4 * k; });
-      stars.rotation.y += 0.0004 * k;
+      stars.rotation.y += 0.0002 * k;
       // camera eases toward the mouse and follows scroll
-      camera.position.x += (mx * 0.9 - camera.position.x) * 0.04;
-      camera.position.y += (-my * 0.6 - scrollY * 0.004 - camera.position.y) * 0.04;
-      group.rotation.y = scrollY * 0.0006;
+      camera.position.x += (mx * 0.5 - camera.position.x) * 0.03;
+      camera.position.y += (-my * 0.35 - scrollY * 0.003 - camera.position.y) * 0.03;
+      group.rotation.y = scrollY * 0.0003;
       camera.lookAt(0, camera.position.y * 0.5, 0);
       renderer.render(scene, camera);
-    })();
+    }
+    loop();
   } catch (err) {
     // no WebGL: the CSS gradient background is still there
     canvas.style.display = 'none';
   }
+  }
+
+  // load three.js only after the page is ready, so the first paint is fast
+  window.addEventListener('load', function () {
+    var t = document.createElement('script');
+    t.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    t.onload = init3D;
+    t.onerror = function () { canvas.style.display = 'none'; };
+    document.head.appendChild(t);
+  });
 
   /* ---------- 3D tilt for portrait and cards ---------- */
   document.querySelectorAll('.tilt').forEach(function (el) {
     var max = parseFloat(el.dataset.tilt) || 10;
     var glare = el.querySelector('.glare');
     el.addEventListener('mousemove', function (e) {
-      if (reduce) return;
+      if (reduce || !canHover) return;
       var r = el.getBoundingClientRect();
       var x = (e.clientX - r.left) / r.width;
       var y = (e.clientY - r.top) / r.height;
