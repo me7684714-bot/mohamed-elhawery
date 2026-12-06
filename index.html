@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed El Hawery | Portfolio</title>
+<meta name="description" content="Portfolio of Mohamed El Hawery, Information Systems student and developer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #060b1a;
+    --panel: rgba(16, 24, 52, .55);
+    --line: rgba(120, 160, 255, .18);
+    --text: #e8edff;
+    --muted: #93a0c8;
+    --cyan: #4de1ff;
+    --violet: #8b7bff;
+    --display: 'Sora', system-ui, sans-serif;
+    --body: 'DM Sans', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: radial-gradient(1200px 700px at 70% -10%, #14224f 0%, var(--bg) 60%);
+    color: var(--text);
+    font-family: var(--body);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  #scene { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  main, header, footer { position: relative; z-index: 1; }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+  /* ---------- nav ---------- */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 6vw;
+    backdrop-filter: blur(14px);
+    background: linear-gradient(to bottom, rgba(6,11,26,.85), rgba(6,11,26,0));
+  }
+  .logo { font-family: var(--display); font-weight: 800; font-size: 1.15rem; letter-spacing: .5px; }
+  .logo span { color: var(--cyan); }
+  nav { display: flex; gap: 28px; }
+  nav a { color: var(--muted); font-weight: 500; font-size: .95rem; transition: color .2s; }
+  nav a:hover { color: var(--text); }
+
+  section { padding: 120px 6vw; max-width: 1200px; margin: 0 auto; }
+  h2 { font-family: var(--display); font-size: clamp(1.9rem, 4vw, 2.8rem); margin-bottom: 14px; }
+  .lead { color: var(--muted); max-width: 60ch; margin-bottom: 46px; }
+
+  /* ---------- hero ---------- */
+  .hero {
+    min-height: 100vh; display: grid; grid-template-columns: 1.2fr .8fr;
+    align-items: center; gap: 40px; padding-top: 130px;
+  }
+  .hello { color: var(--cyan); font-weight: 500; margin-bottom: 10px; }
+  h1 {
+    font-family: var(--display); font-weight: 800;
+    font-size: clamp(2.6rem, 7.2vw, 5.6rem); line-height: 1.02; letter-spacing: -1.5px;
+  }
+  h1 .last { background: linear-gradient(90deg, var(--cyan), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .role { font-family: var(--display); font-size: clamp(1.1rem, 2.2vw, 1.5rem); margin: 22px 0 18px; color: var(--muted); min-height: 2em; }
+  .role b { color: var(--text); font-weight: 700; border-right: 2px solid var(--cyan); padding-right: 4px; }
+  .hero p.intro { color: var(--muted); max-width: 52ch; margin-bottom: 34px; }
+  .btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    padding: 13px 28px; border-radius: 999px; font-weight: 700; font-size: .95rem;
+    transition: transform .2s, box-shadow .2s; cursor: pointer; border: 0; font-family: inherit;
+  }
+  .btn.primary { background: linear-gradient(90deg, var(--cyan), var(--violet)); color: #051022; box-shadow: 0 10px 30px rgba(77,225,255,.25); }
+  .btn.ghost { border: 1px solid var(--line); color: var(--text); background: rgba(255,255,255,.03); }
+  .btn:hover { transform: translateY(-3px); }
+
+  /* hero load animation: the one orchestrated moment */
+  .hero-text > * { opacity: 0; transform: translateY(26px); animation: rise .8s cubic-bezier(.2,.7,.2,1) forwards; }
+  .hero-text > *:nth-child(1) { animation-delay: .1s; }
+  .hero-text > *:nth-child(2) { animation-delay: .25s; }
+  .hero-text > *:nth-child(3) { animation-delay: .45s; }
+  .hero-text > *:nth-child(4) { animation-delay: .6s; }
+  .hero-text > *:nth-child(5) { animation-delay: .75s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  /* portrait */
+  .portrait-wrap { perspective: 1000px; display: flex; justify-content: center; }
+  .portrait {
+    position: relative; width: min(340px, 78vw); aspect-ratio: 4/5;
+    transform-style: preserve-3d; transition: transform .15s ease-out;
+  }
+  .portrait::before {
+    content: ""; position: absolute; inset: -14px; border-radius: 34px;
+    background: conic-gradient(from 0deg, var(--cyan), var(--violet), var(--cyan));
+    filter: blur(22px); opacity: .55; animation: spin 9s linear infinite; z-index: -1;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .portrait img {
+    width: 100%; height: 100%; object-fit: cover; border-radius: 28px;
+    border: 1px solid var(--line); display: block;
+    box-shadow: 0 30px 60px rgba(0,0,0,.5);
+    transform: translateZ(40px);
+  }
+  .badge {
+    position: absolute; padding: 10px 16px; border-radius: 14px; font-size: .85rem; font-weight: 700;
+    background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(10px);
+    transform: translateZ(90px);
+  }
+  .badge.a { left: -26px; bottom: 60px; }
+  .badge.b { right: -22px; top: 40px; }
+
+  /* ---------- about / skills ---------- */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .glass {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 22px;
+    padding: 30px; backdrop-filter: blur(12px);
+  }
+  .glass h3 { font-family: var(--display); margin-bottom: 12px; font-size: 1.2rem; }
+  .glass p { color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+  .chip {
+    padding: 8px 16px; border-radius: 999px; font-size: .9rem; font-weight: 500;
+    border: 1px solid var(--line); background: rgba(77,225,255,.06);
+    transition: background .2s, transform .2s;
+  }
+  .chip:hover { background: rgba(139,123,255,.22); transform: translateY(-3px); }
+
+  /* ---------- projects ---------- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; perspective: 1200px; }
+  .card {
+    position: relative; border-radius: 22px; overflow: hidden; cursor: pointer;
+    background: var(--panel); border: 1px solid var(--line);
+    transform-style: preserve-3d; transition: transform .15s ease-out, box-shadow .3s;
+    text-align: left; color: inherit; font: inherit; padding: 0; width: 100%;
+  }
+  .card:hover { box-shadow: 0 30px 70px rgba(0,0,0,.55), 0 0 0 1px rgba(77,225,255,.35); }
+  .card .shot { aspect-ratio: 16/10; overflow: hidden; background: #0b1330; }
+  .card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+  .card:hover img { transform: scale(1.06); }
+  .card .info { padding: 22px 24px 26px; transform: translateZ(30px); }
+  .card h3 { font-family: var(--display); font-size: 1.25rem; margin-bottom: 6px; }
+  .card p { color: var(--muted); font-size: .95rem; margin-bottom: 14px; }
+  .card .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .card .tags span { font-size: .8rem; padding: 4px 12px; border-radius: 999px; background: rgba(139,123,255,.18); }
+  .glare {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.16), transparent 55%);
+  }
+  .card:hover .glare { opacity: 1; }
+
+  /* lightbox */
+  #lightbox {
+    position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center;
+    background: rgba(3,6,16,.88); backdrop-filter: blur(8px); padding: 4vw;
+  }
+  #lightbox.open { display: flex; }
+  #lightbox figure { max-width: 1100px; width: 100%; }
+  #lightbox img { width: 100%; max-height: 78vh; object-fit: contain; border-radius: 16px; border: 1px solid var(--line); }
+  #lightbox figcaption { margin-top: 14px; text-align: center; color: var(--muted); }
+  #lightbox button {
+    position: absolute; top: 22px; right: 26px; background: none; border: 1px solid var(--line);
+    color: var(--text); width: 44px; height: 44px; border-radius: 50%; font-size: 1.3rem; cursor: pointer;
+  }
+
+  /* ---------- contact ---------- */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; }
+  .links { display: grid; gap: 14px; margin-top: 18px; }
+  .links a { padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.03); transition: border-color .2s, transform .2s; }
+  .links a:hover { border-color: var(--cyan); transform: translateX(6px); }
+  form { display: grid; gap: 14px; }
+  label { font-size: .9rem; color: var(--muted); display: grid; gap: 6px; }
+  input, textarea {
+    background: rgba(6,11,26,.6); border: 1px solid var(--line); border-radius: 12px;
+    padding: 13px 15px; color: var(--text); font: inherit;
+  }
+  input:focus, textarea:focus { outline: none; border-color: var(--cyan); }
+  textarea { min-height: 130px; resize: vertical; }
+  footer { text-align: center; padding: 40px 6vw 50px; color: var(--muted); font-size: .9rem; }
+
+  @media (max-width: 860px) {
+    nav { gap: 16px; }
+    .hero, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .portrait-wrap { order: -1; }
+    .hero { padding-top: 110px; }
+    .badge.a { left: -8px; } .badge.b { right: -8px; }
+  }
+  @media (max-width: 520px) { nav a:nth-child(2) { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hero-text > * { animation: none; opacity: 1; transform: none; }
+    .portrait::before { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header>
+  <a href="#top" class="logo">M. El Hawery<span>.</span></a>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hello">Hi, I'm</p>
+      <h1>Mohamed<br><span class="last">El Hawery</span></h1>
+      <p class="role">I build <b id="typed"></b></p>
+      <p class="intro">Information Systems student who likes turning real problems into working software, from database design to the screens people actually use.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">See my work</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+
+    <div class="portrait-wrap">
+      <div class="portrait tilt" data-tilt="14">
+        <img src="me.PNG" alt="Portrait of Mohamed El Hawery">
+        <div class="badge a">Information Systems</div>
+        <div class="badge b">Databases</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About me</h2>
+    <p class="lead">A bit about who I am and what I work with.</p>
+    <div class="about-grid">
+      <div class="glass">
+        <h3>Background</h3>
+        <!-- EDIT: write your own story here -->
+        <p>I'm a student at the Faculty of Information Systems. I enjoy designing databases and building desktop and web applications that make daily work simpler for the people using them.</p>
+      </div>
+      <div class="glass">
+        <h3>Tools I use</h3>
+        <div class="chips">
+          <!-- EDIT: keep only what you really use -->
+          <span class="chip">SQL Server</span>
+          <span class="chip">Database design</span>
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">Desktop apps</span>
+          <span class="chip">Git</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <p class="lead">Click any project to see the screen in full size.</p>
+    <div class="grid">
+      <!-- EDIT: change the titles, descriptions and tags to match each project -->
+      <button class="card tilt" data-tilt="9" data-full="project2.PNG" data-title="Supermarket Management System">
+        <div class="shot"><img src="project2.PNG" alt="Screenshot of the supermarket management system" loading="lazy"></div>
+        <div class="info">
+          <h3>Supermarket Management System</h3>
+          <p>Full desktop system for running a store: sales with PDF or paper receipts, returns, daily accounts, shift closing, suppliers, VIP customers and discounts. Products and prices can be edited easily inside the app.</p>
+          <div class="tags"><span>Desktop app</span><span>SQL Server</span><span>Invoices</span></div>
+        </div>
+        <div class="glare"></div>
+      </button>
+
+      <button class="card tilt" data-tilt="9" data-full="project3.PNG" data-title="Exam Bank Website">
+        <div class="shot"><img src="project3.PNG" alt="Screenshot of the exam bank website" loading="lazy"></div>
+        <div class="info">
+          <h3>Exam Bank Website</h3>
+          <p>Database-driven platform controlled entirely from the site: the admin sees who registered, who took each exam and every student's grade. Exams and summaries are uploaded per subject under the instructor's name, for all four years in both the Systems and Accounting tracks.</p>
+          <div class="tags"><span>Web</span><span>Database</span><span>Admin dashboard</span></div>
+        </div>
+        <div class="glare"></div>
+      </button>
+
+      <button class="card tilt" data-tilt="9" data-full="project4.PNG" data-title="Student Portal">
+        <div class="shot"><img src="project4.PNG" alt="Screenshot of the student portal" loading="lazy"></div>
+        <div class="info">
+          <h3>Student Portal</h3>
+          <p>The student's side of the exam platform: a clean, professional interface where students sign in, browse their year and subject, take exams and see their grade right after each one.</p>
+          <div class="tags"><span>Web</span><span>UI design</span><span>Student view</span></div>
+        </div>
+        <div class="glare"></div>
+      </button>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Let's talk</h2>
+    <p class="lead">Have a project or an opportunity? Send me a message.</p>
+    <div class="contact-grid">
+      <div class="glass">
+        <h3>Find me online</h3>
+        <div class="links">
+          <!-- EDIT: put your real links -->
+          <a href="mailto:your.email@example.com">your.email@example.com</a>
+          <a href="https://github.com/your-username" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://wa.me/201210068282" target="_blank" rel="noopener">WhatsApp: 01210068282</a>
+          <a href="https://www.linkedin.com/in/mohamed-elhwary-35b2a23a8" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <form class="glass" id="contactForm">
+        <label>Your name <input type="text" id="fName" required></label>
+        <label>Message <textarea id="fMsg" required></textarea></label>
+        <button class="btn primary" type="submit">Send message</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>&copy; <span id="year"></span> Mohamed El Hawery. All rights reserved.</footer>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Project preview">
+  <button id="closeBox" aria-label="Close preview">&times;</button>
+  <figure><img id="boxImg" alt=""><figcaption id="boxCap"></figcaption></figure>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 3D background ---------- */
+  var canvas = document.getElementById('scene');
+  try {
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
+    camera.position.z = 8;
+
+    var group = new THREE.Group();
+    scene.add(group);
+
+    // large wireframe knot
+    var knot = new THREE.Mesh(
+      new THREE.TorusKnotGeometry(2.1, 0.55, 180, 24),
+      new THREE.MeshBasicMaterial({ color: 0x4de1ff, wireframe: true, transparent: true, opacity: 0.22 })
+    );
+    knot.position.set(3.2, 0.2, -2);
+    group.add(knot);
+
+    // floating shapes
+    var shapes = [];
+    var geos = [new THREE.IcosahedronGeometry(0.7, 0), new THREE.OctahedronGeometry(0.6, 0), new THREE.TetrahedronGeometry(0.7, 0)];
+    for (var i = 0; i < 14; i++) {
+      var m = new THREE.Mesh(
+        geos[i % 3],
+        new THREE.MeshBasicMaterial({ color: i % 2 ? 0x8b7bff : 0x4de1ff, wireframe: true, transparent: true, opacity: 0.35 })
+      );
+      m.position.set((Math.random() - 0.5) * 22, (Math.random() - 0.5) * 30, (Math.random() - 0.5) * 10 - 3);
+      m.userData.speed = 0.002 + Math.random() * 0.006;
+      m.scale.setScalar(0.5 + Math.random());
+      shapes.push(m);
+      group.add(m);
+    }
+
+    // star field
+    var count = 1400, pos = new Float32Array(count * 3);
+    for (var j = 0; j < count * 3; j++) pos[j] = (Math.random() - 0.5) * 50;
+    var starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    var stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xb8c6ff, size: 0.05, transparent: true, opacity: 0.8 }));
+    scene.add(stars);
+
+    var mx = 0, my = 0, scrollY = 0;
+    window.addEventListener('mousemove', function (e) {
+      mx = (e.clientX / window.innerWidth - 0.5) * 2;
+      my = (e.clientY / window.innerHeight - 0.5) * 2;
+    });
+    window.addEventListener('scroll', function () { scrollY = window.scrollY; }, { passive: true });
+
+    function resize() {
+      var w = window.innerWidth, h = window.innerHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      knot.position.x = w < 860 ? 0 : 3.2;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    (function loop() {
+      requestAnimationFrame(loop);
+      var k = reduce ? 0.2 : 1;
+      knot.rotation.x += 0.0025 * k;
+      knot.rotation.y += 0.004 * k;
+      shapes.forEach(function (s) { s.rotation.x += s.userData.speed * k; s.rotation.y += s.userData.speed * 1.4 * k; });
+      stars.rotation.y += 0.0004 * k;
+      // camera eases toward the mouse and follows scroll
+      camera.position.x += (mx * 0.9 - camera.position.x) * 0.04;
+      camera.position.y += (-my * 0.6 - scrollY * 0.004 - camera.position.y) * 0.04;
+      group.rotation.y = scrollY * 0.0006;
+      camera.lookAt(0, camera.position.y * 0.5, 0);
+      renderer.render(scene, camera);
+    })();
+  } catch (err) {
+    // no WebGL: the CSS gradient background is still there
+    canvas.style.display = 'none';
+  }
+
+  /* ---------- 3D tilt for portrait and cards ---------- */
+  document.querySelectorAll('.tilt').forEach(function (el) {
+    var max = parseFloat(el.dataset.tilt) || 10;
+    var glare = el.querySelector('.glare');
+    el.addEventListener('mousemove', function (e) {
+      if (reduce) return;
+      var r = el.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width;
+      var y = (e.clientY - r.top) / r.height;
+      el.style.transform = 'perspective(900px) rotateY(' + ((x - 0.5) * max * 2) + 'deg) rotateX(' + ((0.5 - y) * max * 2) + 'deg) scale(1.02)';
+      if (glare) { glare.style.setProperty('--gx', x * 100 + '%'); glare.style.setProperty('--gy', y * 100 + '%'); }
+    });
+    el.addEventListener('mouseleave', function () { el.style.transform = ''; });
+  });
+
+  /* ---------- typing text ---------- */
+  var words = ['database-driven systems', 'desktop applications', 'clean web pages', 'tools that save time'];
+  var typed = document.getElementById('typed');
+  var w = 0, c = 0, deleting = false;
+  function type() {
+    var word = words[w];
+    typed.textContent = word.slice(0, c);
+    if (!deleting && c < word.length) { c++; setTimeout(type, 70); }
+    else if (!deleting) { deleting = true; setTimeout(type, 1400); }
+    else if (c > 0) { c--; setTimeout(type, 35); }
+    else { deleting = false; w = (w + 1) % words.length; setTimeout(type, 300); }
+  }
+  type();
+
+  /* ---------- project lightbox ---------- */
+  var box = document.getElementById('lightbox');
+  var boxImg = document.getElementById('boxImg');
+  var boxCap = document.getElementById('boxCap');
+  document.querySelectorAll('.card').forEach(function (card) {
+    card.addEventListener('click', function () {
+      boxImg.src = card.dataset.full;
+      boxImg.alt = card.dataset.title;
+      boxCap.textContent = card.querySelector('h3').textContent;
+      box.classList.add('open');
+    });
+  });
+  function closeBox() { box.classList.remove('open'); }
+  document.getElementById('closeBox').addEventListener('click', closeBox);
+  box.addEventListener('click', function (e) { if (e.target === box) closeBox(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeBox(); });
+
+  /* ---------- contact form (opens the visitor's mail app) ---------- */
+  document.getElementById('contactForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('fName').value;
+    var msg = document.getElementById('fMsg').value;
+    // EDIT: same email as in the contact section
+    window.location.href = 'mailto:your.email@example.com?subject=' +
+      encodeURIComponent('Message from ' + name) + '&body=' + encodeURIComponent(msg);
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
